@@ -32,11 +32,17 @@ class ModelLoader
 
         $ch = curl_init();
         $fp = fopen($tempFile, 'w');
+        $start = microtime(true);
 
         curl_setopt($ch, CURLOPT_URL, $url);
         curl_setopt($ch, CURLOPT_FILE, $fp);
         curl_setopt($ch, CURLOPT_FOLLOWLOCATION, true);
         curl_setopt($ch, CURLOPT_FAILONERROR, true);
+        curl_setopt($ch, CURLOPT_NOPROGRESS, false);
+        curl_setopt($ch, CURLOPT_PROGRESSFUNCTION, function ($resource, $downloadSize, $downloaded) use ($start) {
+            echo DownloadProgressRenderer::render($downloaded, $downloadSize, 40, $start);
+            flush();
+        });
 
         if (! curl_exec($ch)) {
             fclose($fp);
