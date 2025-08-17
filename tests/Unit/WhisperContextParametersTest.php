@@ -8,7 +8,7 @@ use Codewithkyrian\Whisper\LibraryLoader;
 use Codewithkyrian\Whisper\WhisperContextParameters;
 
 beforeEach(function () {
-    $this->ffi = (new LibraryLoader())->get('whisper');
+    $this->ffi = (new LibraryLoader)->get('whisper');
 });
 
 it('correctly converts default parameters to C structure', function () {

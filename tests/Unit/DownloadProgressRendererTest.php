@@ -20,7 +20,7 @@ it('renders empty progress (0 total) without division by zero', function () {
 it('renders half progress correctly', function () {
     $line = DownloadProgressRenderer::render(512, 1024, 10);
     expect($line)->toContain('50.00%')
-        ->and($line)->toContain('[' . str_repeat('█', 5));
+        ->and($line)->toContain('['.str_repeat('█', 5));
 });
 
 it('includes speed and eta when start time provided', function () {

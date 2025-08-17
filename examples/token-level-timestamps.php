@@ -2,7 +2,6 @@
 
 declare(strict_types=1);
 
-use Codewithkyrian\Whisper\SegmentData;
 use Codewithkyrian\Whisper\Whisper;
 use Codewithkyrian\Whisper\WhisperException;
 use Codewithkyrian\Whisper\WhisperFullParams;

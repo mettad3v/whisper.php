@@ -12,19 +12,20 @@ class LibraryLoader
 {
     private const LIBRARY_CONFIGS = [
         'whisper' => ['header' => 'whisper.h', 'library' => 'libwhisper'],
-        'sndfile' => ['header' => 'sndfile.h', 'library' => 'libsndfile',],
+        'sndfile' => ['header' => 'sndfile.h', 'library' => 'libsndfile'],
         'samplerate' => ['header' => 'samplerate.h', 'library' => 'libsamplerate'],
     ];
 
     private const PLATFORM_CONFIGS = [
-        'linux-x86_64' => ['directory' => 'linux-x86_64', 'extension' => 'so',],
-        'linux-arm64' => ['directory' => 'linux-arm64', 'extension' => 'so',],
-        'darwin-x86_64' => ['directory' => 'darwin-x86_64', 'extension' => 'dylib',],
-        'darwin-arm64' => ['directory' => 'darwin-arm64', 'extension' => 'dylib',],
-        'windows-x86_64' => ['directory' => 'windows-x86_64', 'extension' => 'dll',],
+        'linux-x86_64' => ['directory' => 'linux-x86_64', 'extension' => 'so'],
+        'linux-arm64' => ['directory' => 'linux-arm64', 'extension' => 'so'],
+        'darwin-x86_64' => ['directory' => 'darwin-x86_64', 'extension' => 'dylib'],
+        'darwin-arm64' => ['directory' => 'darwin-arm64', 'extension' => 'dylib'],
+        'windows-x86_64' => ['directory' => 'windows-x86_64', 'extension' => 'dll'],
     ];
 
     private static array $instances = [];
+
     private ?FFI $kernel32 = null;
 
     public function __construct()
@@ -42,7 +43,7 @@ class LibraryLoader
      */
     public function get(string $library): FFI
     {
-        if (!isset(self::$instances[$library])) {
+        if (! isset(self::$instances[$library])) {
             self::$instances[$library] = $this->load($library);
         }
 
@@ -54,13 +55,13 @@ class LibraryLoader
      */
     private function load(string $library): FFI
     {
-        if (!isset(self::LIBRARY_CONFIGS[$library])) {
+        if (! isset(self::LIBRARY_CONFIGS[$library])) {
             throw new RuntimeException("Unsupported library: {$library}");
         }
 
         $platformConfig = Platform::findBestMatch(self::PLATFORM_CONFIGS);
-        if (!$platformConfig) {
-            throw new RuntimeException("No matching platform configuration found");
+        if (! $platformConfig) {
+            throw new RuntimeException('No matching platform configuration found');
         }
 
         $config = self::LIBRARY_CONFIGS[$library];
@@ -93,15 +94,17 @@ class LibraryLoader
      */
     private function addDllDirectory(): void
     {
-        if (!Platform::isWindows()) return;
+        if (! Platform::isWindows()) {
+            return;
+        }
 
         $platformConfig = Platform::findBestMatch(self::PLATFORM_CONFIGS);
         $libraryDir = self::getLibraryDirectory($platformConfig['directory']);
 
-        $this->kernel32 ??= FFI::cdef("
+        $this->kernel32 ??= FFI::cdef('
             int SetDllDirectoryA(const char* lpPathName);
             int SetDefaultDllDirectories(unsigned long DirectoryFlags);
-        ", 'kernel32.dll');
+        ', 'kernel32.dll');
 
         $this->kernel32->SetDllDirectoryA($libraryDir);
     }

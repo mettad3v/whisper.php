@@ -46,7 +46,7 @@ class Whisper
      * @param  string|null  $baseDir  Base directory to store the model. Defaults to the "$XDG_DATA_HOME/whisper.cpp" directory
      * @param  WhisperFullParams|null  $params  Parameters to use when running the model
      */
-    public static function fromPretrained(string $modelName,  ?string $baseDir = null, ?WhisperFullParams $params = null,): self
+    public static function fromPretrained(string $modelName, ?string $baseDir = null, ?WhisperFullParams $params = null): self
     {
         if (! in_array($modelName, self::MODELS) && ! is_file($modelName)) {
             throw new \RuntimeException(

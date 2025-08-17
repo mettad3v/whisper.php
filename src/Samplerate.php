@@ -25,7 +25,8 @@ class Samplerate
     public static function ffi(): FFI
     {
         self::$loader ??= new LibraryLoader;
-        return  self::$loader->get('samplerate');
+
+        return self::$loader->get('samplerate');
     }
 
     /**
